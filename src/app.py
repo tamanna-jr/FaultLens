@@ -10,9 +10,8 @@ from pathlib import Path
 
 st.set_page_config(
     page_title="FaultLens | Predictive Maintenance",
-    page_icon="assets/faultlens_logo.png",
-    layout="wide",
-    initial_sidebar_state="expanded"
+    page_icon="⚙️",
+    layout="wide"
 )
 # ==========================================
 # PROJECT PATHS
