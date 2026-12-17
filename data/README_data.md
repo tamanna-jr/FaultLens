@@ -1,1 +1,1 @@
-Datas are stored here
+Data of FaultLens is stored here.
