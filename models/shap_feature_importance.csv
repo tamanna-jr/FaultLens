@@ -1,0 +1,9 @@
+Feature,Mean Absolute SHAP
+remainder__Torque [Nm],0.16642151475283748
+remainder__Rotational speed [rpm],0.14266613340462045
+remainder__Tool wear [min],0.11151778511506567
+remainder__Air temperature [K],0.07227552351054836
+remainder__Process temperature [K],0.0318542086122132
+type_encoder__Type_L,0.012605697482597983
+type_encoder__Type_M,0.005375180764158225
+type_encoder__Type_H,0.0019728984043560697
