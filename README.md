@@ -1,138 +1,146 @@
 
+# FaultLens
+### Explainable Predictive Maintenance System
 
-\# FaultLens
+**Monitor. Analyze. Prevent.**
+ <table>
+  <tr>
+    <td width="120" align="center" valign="middle">
+      <img src="https://raw.githubusercontent.com/tamanna-jr/FaultLens/main/assets/faultlens_logo.png" width="100" alt="FaultLens Logo">
+    </td>
+    <td valign="middle">
+      <h1>FaultLens</h1>
+      <h3>Explainable Predictive Maintenance System</h3>
+      <b>Monitor. Analyze. Prevent.</b>
+    </td>
+  </tr>
+</table>
 
-\### Explainable Predictive Maintenance System
+<p align="center">
+  <a href="https://faultlens.streamlit.app/">
+    <strong>🌐 LAUNCH FAULTLENS — LIVE DEMO</strong>
+  </a>
+</p>
 
+---
+FaultLens is a machine-learning-powered predictive maintenance application that estimates the probability of machine failure based on operating conditions. It combines classification, anomaly detection, and model explainability to help users understand potential equipment risks.
 
+<p align="center">
 
-FaultLens is a machine-learning-based predictive maintenance application that estimates machine failure probability from operating conditions.
+  **🌐 [LAUNCH FAULTLENS — LIVE DEMO](https://faultlens.streamlit.app/)**
 
+</p>
 
+---
 
-\## Features
+## ✨ Key Features
 
-\- Interactive machine condition simulator
+- **Interactive Machine Simulator** — Adjust machine operating parameters and explore different operating conditions.
+- **Failure Prediction** — Estimate machine failure probability using a trained Random Forest classifier.
+- **Adjustable Decision Threshold** — Modify the classification threshold to explore prediction outcomes.
+- **Condition Visualisation** — Visualise machine operating parameters and their impact on predictions.
+- **Model Explainability** — Explore feature contributions using SHAP-based explainability.
+- **Anomaly Detection** — Identify unusual operating patterns using Isolation Forest.
 
-\- Failure probability estimation using Random Forest
+## 🧠 Machine Learning Approach
 
-\- Adjustable classification threshold
+FaultLens integrates multiple machine learning techniques:
 
-\- Machine operating parameter visualisation
+| Component | Algorithm | Purpose |
+|---|---|---|
+| Failure Prediction | Random Forest | Estimate failure probability |
+| Anomaly Detection | Isolation Forest | Identify unusual operating conditions |
+| Model Explainability | SHAP | Interpret model predictions |
 
-\- Explainable ML development using SHAP
+## 🛠️ Technology Stack
 
-\- Anomaly detection using Isolation Forest
+| Category | Technologies |
+|---|---|
+| Language | Python |
+| Data Processing | Pandas, NumPy |
+| Machine Learning | Scikit-learn |
+| Explainability | SHAP |
+| Visualisation | Matplotlib, Plotly |
+| Application Framework | Streamlit |
+| Model Persistence | Joblib |
 
+## 📊 Dataset
 
+This project uses the **AI4I 2020 Predictive Maintenance Dataset**, a publicly available benchmark dataset for predictive maintenance research.
 
-\## Technology Stack
+- **Source:** UCI Machine Learning Repository
+- **Link:** [AI4I 2020 Predictive Maintenance Dataset](https://archive.ics.uci.edu/dataset/601/ai4i+2020+predictive+maintenance+dataset)
 
-\- Python
+The dataset contains machine operating parameters and failure-related information used to develop and evaluate the predictive models.
 
-\- Pandas and NumPy
+## 🚀 Running Locally
 
-\- Scikit-learn
+### 1. Clone the repository
 
-\- Streamlit
-
-\- Joblib
-
-\- SHAP
-
-\- Matplotlib and Plotly
-
-
-
-\## Dataset
-
-This project uses the AI4I 2020 Predictive Maintenance Dataset.
-
-
-
-Source: https://archive.ics.uci.edu/dataset/601/ai4i+2020+predictive+maintenance+dataset
-
-
-
-\## Running Locally
-
-
-
-1\. Clone this repository.
-
-2\. Install dependencies:
-
-
-
-&#x20;  ```bash
-
-&#x20;  pip install -r requirements.txt
-
-&#x20;  ```
-
-
-
-3\. Launch the application:
-
-
-
-&#x20;  ```bash
-
-&#x20;  streamlit run app.py
-
-&#x20;  ```
-
-
-
-\## Project Structure
-
-
-
-```text
-
-FaultLens/
-
-├── app.py
-
-├── requirements.txt
-
-├── README.md
-
-├── data/
-
-│   └── ai4i2020.csv
-
-├── models/
-
-│   ├── faultlens\_random\_forest.pkl
-
-│   └── decision\_threshold.txt
-
-└── src/
-
-&#x20;   ├── train\_model.py
-
-&#x20;   ├── tune\_threshold.py
-
-&#x20;   ├── anomaly\_detection.py
-
-&#x20;   ├── explain\_model.py
-
-&#x20;   └── explore\_data.py
-
+```bash
+git clone https://github.com/tamanna-jr/FaultLens.git
+cd FaultLens
 ```
 
+### 2. Install dependencies
 
+```bash
+pip install -r requirements.txt
+```
 
-\## Important Note
+### 3. Launch the application
 
-FaultLens demonstrates predictive maintenance using a public benchmark dataset. Its predictions represent statistical patterns learned from that dataset and should not be interpreted as physical diagnoses or guaranteed real-world forecasts.
+```bash
+streamlit run app.py
+```
 
+The application will be available locally at:
 
+`http://localhost:8501`
 
-\---
+## 📁 Project Structure
+
+```text
+FaultLens/
+│
+├── app.py
+├── requirements.txt
+├── README.md
+│
+├── assets/
+│   └── faultlens_logo.png
+│
+├── data/
+│   └── ai4i2020.csv
+│
+├── models/
+│   ├── faultlens_random_forest.pkl
+│   └── decision_threshold.txt
+│
+└── src/
+    ├── train_model.py
+    ├── tune_threshold.py
+    ├── anomaly_detection.py
+    ├── explain_model.py
+    └── explore_data.py
+```
+
+## ⚠️ Important Disclaimer
+
+FaultLens demonstrates predictive maintenance using a publicly available benchmark dataset. Its predictions represent statistical patterns learned from the dataset and should not be interpreted as physical machine diagnoses, guaranteed real-world forecasts, or replacements for professional equipment monitoring systems.
+
+## 👩‍💻 Project
 
 Developed as a machine learning and predictive maintenance project.
 
+**Built with Python, Machine Learning, and Streamlit.**
 
+---
 
+<p align="center">
+
+  **⚙️ FaultLens | Monitor. Analyze. Prevent.**
+
+  [🌐 Live Application](https://faultlens.streamlit.app/) · [💻 GitHub Repository](https://github.com/tamanna-jr/FaultLens)
+
+</p>
