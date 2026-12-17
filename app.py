@@ -72,9 +72,7 @@ p, label, .stCaption {
     max-width: 1500px;
 }
 
-/* ==========================================
-   HERO
-========================================== */
+/* HERO */
 
 .hero {
     padding: 1.8rem 2rem;
@@ -112,9 +110,7 @@ p, label, .stCaption {
     letter-spacing: 1px;
 }
 
-/* ==========================================
-   SECTION HEADINGS
-========================================== */
+/* SECTION HEADINGS */
 
 .section-heading {
     font-size: 1.3rem;
@@ -123,9 +119,7 @@ p, label, .stCaption {
     margin: 1.5rem 0 0.9rem 0;
 }
 
-/* ==========================================
-   METRIC CARDS
-========================================== */
+/* METRIC CARDS */
 
 .metric-card {
     background: linear-gradient(145deg, #171a31, #101526);
@@ -154,9 +148,7 @@ p, label, .stCaption {
     margin-top: 0.4rem;
 }
 
-/* ==========================================
-   PREDICTION RESULT
-========================================== */
+/* PREDICTION RESULT */
 
 .result-normal {
     background: linear-gradient(120deg, #0c2928, #10232c);
@@ -184,9 +176,7 @@ p, label, .stCaption {
     line-height: 1.6;
 }
 
-/* ==========================================
-   INPUT CONTROLS
-========================================== */
+/* INPUT CONTROLS */
 
 .stSlider [data-baseweb="slider"] div[role="slider"] {
     background-color: #a879ff;
@@ -202,9 +192,7 @@ p, label, .stCaption {
     font-size: 1rem !important;
 }
 
-/* ==========================================
-   BUTTONS
-========================================== */
+/* BUTTONS */
 
 .stButton > button {
     background: linear-gradient(100deg, #7438ed, #4168f5);
@@ -220,17 +208,13 @@ p, label, .stCaption {
     box-shadow: 0 0 18px rgba(130, 80, 255, 0.3);
 }
 
-/* ==========================================
-   PROGRESS BAR
-========================================== */
+/* PROGRESS BAR */
 
 .stProgress > div > div > div > div {
     background: linear-gradient(90deg, #7044ed, #38c9e8);
 }
 
-/* ==========================================
-   EXPANDERS
-========================================== */
+/* EXPANDERS */
 
 [data-testid="stExpander"] {
     background: #111729;
@@ -238,9 +222,7 @@ p, label, .stCaption {
     border-radius: 12px;
 }
 
-/* ==========================================
-   SIDEBAR NAVIGATION
-========================================== */
+/* SIDEBAR NAVIGATION */
 
 .nav-links {
     display: flex;
@@ -274,9 +256,7 @@ html {
     scroll-margin-top: 90px;
 }
 
-/* ==========================================
-   SYSTEM STATUS
-========================================== */
+/* SYSTEM STATUS */
 
 .status-panel {
     background: #171a31;
@@ -299,9 +279,7 @@ html {
     margin-top: 4px;
 }
 
-/* ==========================================
-   CAPTIONS AND FOOTER
-========================================== */
+/* CAPTIONS AND FOOTER */
 
 .stCaption {
     font-size: 0.9rem;
@@ -317,7 +295,6 @@ html {
 footer {
     visibility: hidden;
 }
-
 </style>
 """, unsafe_allow_html=True)
 
@@ -341,11 +318,9 @@ def load_model():
 
 
 try:
-
     model, threshold = load_model()
 
 except Exception as error:
-
     st.error("Unable to load the trained FaultLens model.")
     st.exception(error)
     st.stop()
@@ -360,14 +335,11 @@ with st.sidebar:
     if LOGO_PATH.exists():
         st.image(str(LOGO_PATH), width=155)
 
-    st.markdown(
-        """
-        <h2 style='margin-bottom:0;color:#ffffff;'>
-            Fault<span style='color:#a879ff;'>Lens</span>
-        </h2>
-        """,
-        unsafe_allow_html=True
-    )
+    st.html("""
+    <h2 style='margin-bottom:0;color:#ffffff;'>
+        Fault<span style='color:#a879ff;'>Lens</span>
+    </h2>
+    """)
 
     st.caption("SEE. UNDERSTAND. PREVENT.")
 
@@ -375,14 +347,14 @@ with st.sidebar:
 
     st.markdown("### NAVIGATION")
 
-    st.markdown("""
+    st.html("""
     <div class="nav-links">
         <a href="#dashboard">⌂ &nbsp; Dashboard</a>
         <a href="#machine-simulator">⚙ &nbsp; Machine Simulator</a>
         <a href="#model-insights">▥ &nbsp; Model Insights</a>
         <a href="#about-faultlens">ⓘ &nbsp; About FaultLens</a>
     </div>
-    """, unsafe_allow_html=True)
+    """)
 
     st.divider()
 
@@ -402,12 +374,9 @@ with st.sidebar:
 # DASHBOARD HERO
 # ==========================================
 
-st.markdown(
-    '<div id="dashboard"></div>',
-    unsafe_allow_html=True
-)
+st.html("""
+<div id="dashboard"></div>
 
-st.markdown("""
 <div class="hero">
     <div class="hero-title">
         Fault<span>Lens</span>
@@ -423,22 +392,19 @@ st.markdown("""
         Intelligent machine failure prediction
     </div>
 </div>
-""", unsafe_allow_html=True)
+""")
 
 
 # ==========================================
 # MACHINE CONDITION SIMULATOR
 # ==========================================
 
-st.markdown(
-    '<div id="machine-simulator"></div>',
-    unsafe_allow_html=True
-)
-
-st.markdown(
-    '<div class="section-heading">⚙️ Machine Condition Simulator</div>',
-    unsafe_allow_html=True
-)
+st.html("""
+<div id="machine-simulator"></div>
+<div class="section-heading">
+    ⚙️ Machine Condition Simulator
+</div>
+""")
 
 st.write(
     "Adjust the operating parameters to explore how machine "
@@ -534,10 +500,6 @@ except Exception as error:
     st.stop()
 
 
-# ==========================================
-# PROBABILITY FORMATTING
-# ==========================================
-
 probability_display = f"{probability:.4%}"
 
 
@@ -566,12 +528,9 @@ current_inputs = (
 inputs_modified = current_inputs != default_inputs
 
 if inputs_modified:
-
     system_status = "INPUTS MODIFIED"
     system_color = "#a879ff"
-
 else:
-
     system_status = "DEFAULT INPUTS"
     system_color = "#38bdf8"
 
@@ -597,68 +556,57 @@ with status_placeholder.container():
 
     st.markdown("### SYSTEM STATUS")
 
-    st.markdown(
-        f"""
-        <div class="status-panel">
+    st.html(f"""
+    <div class="status-panel">
 
-            <div style="
-                color:{system_color};
-                font-size:0.88rem;
-                font-weight:700;
-            ">
-                ● {system_status}
-            </div>
-
-            <div class="status-label">
-                MODEL
-            </div>
-
-            <div style="
-                color:#31d99a;
-                font-size:0.95rem;
-                font-weight:650;
-            ">
-                ● Loaded successfully
-            </div>
-
-            <div class="status-label">
-                CURRENT CLASSIFICATION
-            </div>
-
-            <div style="
-                color:{classification_color};
-                font-size:0.9rem;
-                font-weight:700;
-                margin-top:4px;
-            ">
-                {classification_status}
-            </div>
-
-            <div class="status-label">
-                FAILURE PROBABILITY
-            </div>
-
-            <div class="status-value">
-                {probability_display}
-            </div>
-
-            <div class="status-label">
-                DECISION THRESHOLD
-            </div>
-
-            <div style="
-                color:#ffffff;
-                font-size:1rem;
-                font-weight:650;
-                margin-top:4px;
-            ">
-                {threshold:.0%}
-            </div>
-
+        <div style="
+            color:{system_color};
+            font-size:0.88rem;
+            font-weight:700;
+        ">
+            ● {system_status}
         </div>
-        """,
-        unsafe_allow_html=True
-    )
+
+        <div class="status-label">MODEL</div>
+
+        <div style="
+            color:#31d99a;
+            font-size:0.95rem;
+            font-weight:650;
+        ">
+            ● Loaded successfully
+        </div>
+
+        <div class="status-label">CURRENT CLASSIFICATION</div>
+
+        <div style="
+            color:{classification_color};
+            font-size:0.9rem;
+            font-weight:700;
+            margin-top:4px;
+        ">
+            {classification_status}
+        </div>
+
+        <div class="status-label">FAILURE PROBABILITY</div>
+
+        <div class="status-value">
+            {probability_display}
+        </div>
+
+        <div class="status-label">DECISION THRESHOLD</div>
+
+        <div style="
+            color:#ffffff;
+            font-size:1rem;
+            font-weight:650;
+            margin-top:4px;
+        ">
+            {threshold:.0%}
+        </div>
+
+    </div>
+    """)
 
     st.caption("Analysis updates automatically.")
 
@@ -667,16 +615,17 @@ with status_placeholder.container():
 # MACHINE INTELLIGENCE OVERVIEW
 # ==========================================
 
-st.markdown(
-    '<div class="section-heading">📡 Machine Intelligence Overview</div>',
-    unsafe_allow_html=True
-)
+st.html("""
+<div class="section-heading">
+    📡 Machine Intelligence Overview
+</div>
+""")
 
 k1, k2, k3 = st.columns(3)
 
 with k1:
 
-    st.markdown(f"""
+    st.html(f"""
     <div class="metric-card">
         <div class="metric-label">
             FAILURE PROBABILITY
@@ -690,12 +639,12 @@ with k1:
             Model-estimated probability
         </div>
     </div>
-    """, unsafe_allow_html=True)
+    """)
 
 
 with k2:
 
-    st.markdown(f"""
+    st.html(f"""
     <div class="metric-card">
         <div class="metric-label">
             DECISION THRESHOLD
@@ -709,7 +658,7 @@ with k2:
             Validation-selected threshold
         </div>
     </div>
-    """, unsafe_allow_html=True)
+    """)
 
 
 with k3:
@@ -726,7 +675,7 @@ with k3:
         else "#31d99a"
     )
 
-    st.markdown(f"""
+    st.html(f"""
     <div class="metric-card">
         <div class="metric-label">
             MACHINE CLASSIFICATION
@@ -741,21 +690,22 @@ with k3:
             Based on the trained classifier
         </div>
     </div>
-    """, unsafe_allow_html=True)
+    """)
 
 
 # ==========================================
 # PREDICTION RESULT
 # ==========================================
 
-st.markdown(
-    '<div class="section-heading">🎯 Analysis Result</div>',
-    unsafe_allow_html=True
-)
+st.html("""
+<div class="section-heading">
+    🎯 Analysis Result
+</div>
+""")
 
 if prediction == 1:
 
-    st.markdown("""
+    st.html("""
     <div class="result-risk">
 
         <div class="result-title" style="color:#ff79ad;">
@@ -769,11 +719,11 @@ if prediction == 1:
         </div>
 
     </div>
-    """, unsafe_allow_html=True)
+    """)
 
 else:
 
-    st.markdown("""
+    st.html("""
     <div class="result-normal">
 
         <div class="result-title" style="color:#31d99a;">
@@ -786,17 +736,18 @@ else:
         </div>
 
     </div>
-    """, unsafe_allow_html=True)
+    """)
 
 
 # ==========================================
 # PROBABILITY INDICATOR
 # ==========================================
 
-st.markdown(
-    '<div class="section-heading">Failure Probability Indicator</div>',
-    unsafe_allow_html=True
-)
+st.html("""
+<div class="section-heading">
+    Failure Probability Indicator
+</div>
+""")
 
 st.progress(probability)
 
@@ -814,29 +765,25 @@ st.caption(
 # MODEL FEATURE IMPORTANCE
 # ==========================================
 
-st.markdown(
-    '<div id="model-insights"></div>',
-    unsafe_allow_html=True
-)
+st.html("""
+<div id="model-insights"></div>
 
-st.markdown(
-    '<div class="section-heading">🧠 Model Feature Importance</div>',
-    unsafe_allow_html=True
-)
+<div class="section-heading">
+    🧠 Model Feature Importance
+</div>
+""")
 
 try:
 
-    # Extract the Random Forest from the Pipeline.
+    # Extract Random Forest classifier from Pipeline.
 
     classifier = model.named_steps["classifier"]
 
     importances = classifier.feature_importances_
 
-    # Extract the preprocessing component.
+    # Extract preprocessing component.
 
     preprocessor = model.named_steps["preprocessor"]
-
-    # Get transformed feature names.
 
     feature_names = preprocessor.get_feature_names_out()
 
@@ -861,15 +808,13 @@ try:
 
         cleaned_feature_names.append(name)
 
-    # Validate feature counts.
+    # Validate feature count.
 
     if len(cleaned_feature_names) != len(importances):
 
         raise ValueError(
             "Feature names and importance values do not match."
         )
-
-    # Create importance dataframe.
 
     importance_df = pd.DataFrame({
         "Feature": cleaned_feature_names,
@@ -884,7 +829,7 @@ try:
         "most to the Random Forest model's predictions."
     )
 
-    # Horizontal chart.
+    # Horizontal feature importance chart.
 
     st.bar_chart(
         importance_df.set_index("Feature"),
@@ -892,7 +837,7 @@ try:
         color="#9467f5"
     )
 
-    # Ranked values.
+    # Ranked importance values.
 
     with st.expander("View Feature Importance Values"):
 
@@ -940,10 +885,9 @@ with st.expander("View Complete Machine Input Details"):
 # ABOUT FAULTLENS
 # ==========================================
 
-st.markdown(
-    '<div id="about-faultlens"></div>',
-    unsafe_allow_html=True
-)
+st.html("""
+<div id="about-faultlens"></div>
+""")
 
 st.divider()
 
@@ -968,9 +912,9 @@ physical diagnoses, guaranteed forecasts, or substitutes for
 industrial safety systems and real machine inspections.
 """)
 
-st.markdown("""
+st.html("""
 <div class="footer-note">
     FAULTLENS &nbsp; | &nbsp;
     EXPLAINABLE PREDICTIVE MAINTENANCE &nbsp; | &nbsp; 2026
 </div>
-""", unsafe_allow_html=True)
+""")
