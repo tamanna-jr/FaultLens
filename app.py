@@ -2,16 +2,17 @@
 import streamlit as st
 import pandas as pd
 import joblib
+import math
 from pathlib import Path
 
 
 # ==========================================
-# PAGE CONFIGURATION
+# PATHS AND PAGE CONFIGURATION
 # ==========================================
 
 BASE_DIR = Path(__file__).resolve().parent
-LOGO_PATH = BASE_DIR / "assets" / "faultlens_logo.png"
 
+LOGO_PATH = BASE_DIR / "assets" / "faultlens_logo.png"
 MODEL_PATH = BASE_DIR / "models" / "faultlens_random_forest.pkl"
 THRESHOLD_PATH = BASE_DIR / "models" / "decision_threshold.txt"
 
@@ -38,6 +39,7 @@ st.markdown("""
         #080b16;
     color: #edf0ff;
     font-family: 'Inter', sans-serif;
+    font-size: 16px;
 }
 
 [data-testid="stHeader"] {
@@ -47,6 +49,7 @@ st.markdown("""
 [data-testid="stSidebar"] {
     background: linear-gradient(180deg, #101329 0%, #090d1b 100%);
     border-right: 1px solid #28264b;
+    font-size: 15px;
 }
 
 [data-testid="stSidebar"] * {
@@ -60,6 +63,7 @@ h1, h2, h3 {
 
 p, label, .stCaption {
     color: #aeb5d0;
+    font-size: 1rem;
 }
 
 .block-container {
@@ -68,8 +72,12 @@ p, label, .stCaption {
     max-width: 1500px;
 }
 
+/* ==========================================
+   HERO
+========================================== */
+
 .hero {
-    padding: 1.7rem 1.8rem;
+    padding: 1.8rem 2rem;
     border: 1px solid #34305f;
     border-radius: 20px;
     background: linear-gradient(
@@ -80,7 +88,7 @@ p, label, .stCaption {
 }
 
 .hero-title {
-    font-size: 2.65rem;
+    font-size: 2.85rem;
     font-weight: 800;
     letter-spacing: -1.5px;
     color: #ffffff;
@@ -93,75 +101,92 @@ p, label, .stCaption {
 
 .hero-subtitle {
     color: #aeb5d0;
-    font-size: 1.05rem;
-    margin-top: 0.3rem;
+    font-size: 1.15rem;
+    margin-top: 0.4rem;
 }
 
 .hero-tagline {
     color: #8d9ac1;
-    font-size: 0.88rem;
+    font-size: 0.95rem;
     margin-top: 0.9rem;
     letter-spacing: 1px;
 }
 
+/* ==========================================
+   SECTION HEADINGS
+========================================== */
+
 .section-heading {
-    font-size: 1.15rem;
+    font-size: 1.3rem;
     font-weight: 700;
     color: #f1efff;
-    margin: 1.4rem 0 0.8rem 0;
+    margin: 1.5rem 0 0.9rem 0;
 }
+
+/* ==========================================
+   METRIC CARDS
+========================================== */
 
 .metric-card {
     background: linear-gradient(145deg, #171a31, #101526);
     border: 1px solid #302d54;
     border-radius: 16px;
-    padding: 1.15rem 1.2rem;
-    min-height: 125px;
+    padding: 1.25rem 1.3rem;
+    min-height: 135px;
     box-shadow: 0 8px 25px rgba(0,0,0,0.18);
 }
 
 .metric-label {
     color: #9da8c8;
-    font-size: 0.83rem;
-    margin-bottom: 0.55rem;
+    font-size: 0.9rem;
+    margin-bottom: 0.6rem;
 }
 
 .metric-value {
     color: #f5f3ff;
-    font-size: 1.8rem;
+    font-size: 2rem;
     font-weight: 750;
 }
 
 .metric-note {
     color: #8290b5;
-    font-size: 0.75rem;
-    margin-top: 0.3rem;
+    font-size: 0.85rem;
+    margin-top: 0.4rem;
 }
+
+/* ==========================================
+   PREDICTION RESULT
+========================================== */
 
 .result-normal {
     background: linear-gradient(120deg, #0c2928, #10232c);
     border: 1px solid #167c70;
     border-radius: 18px;
-    padding: 1.35rem;
+    padding: 1.5rem;
 }
 
 .result-risk {
     background: linear-gradient(120deg, #351a2a, #24182e);
     border: 1px solid #a34c79;
     border-radius: 18px;
-    padding: 1.35rem;
+    padding: 1.5rem;
 }
 
 .result-title {
-    font-size: 1.35rem;
+    font-size: 1.5rem;
     font-weight: 750;
-    margin-bottom: 0.3rem;
+    margin-bottom: 0.5rem;
 }
 
 .result-description {
     color: #c0c8df;
-    font-size: 0.9rem;
+    font-size: 1rem;
+    line-height: 1.6;
 }
+
+/* ==========================================
+   INPUT CONTROLS
+========================================== */
 
 .stSlider [data-baseweb="slider"] div[role="slider"] {
     background-color: #a879ff;
@@ -171,6 +196,15 @@ p, label, .stCaption {
 .stSelectbox > div > div {
     background-color: #171c31;
 }
+
+.stSlider label,
+.stSelectbox label {
+    font-size: 1rem !important;
+}
+
+/* ==========================================
+   BUTTONS
+========================================== */
 
 .stButton > button {
     background: linear-gradient(100deg, #7438ed, #4168f5);
@@ -186,19 +220,27 @@ p, label, .stCaption {
     box-shadow: 0 0 18px rgba(130, 80, 255, 0.3);
 }
 
+/* ==========================================
+   PROGRESS BAR
+========================================== */
+
 .stProgress > div > div > div > div {
     background: linear-gradient(90deg, #7044ed, #38c9e8);
 }
 
-hr {
-    border-color: #282d49;
-}
+/* ==========================================
+   EXPANDERS
+========================================== */
 
 [data-testid="stExpander"] {
     background: #111729;
     border: 1px solid #2c3151;
     border-radius: 12px;
 }
+
+/* ==========================================
+   SIDEBAR NAVIGATION
+========================================== */
 
 .nav-links {
     display: flex;
@@ -209,11 +251,11 @@ hr {
 
 .nav-links a {
     display: block;
-    padding: 11px 13px;
+    padding: 12px 14px;
     border-radius: 10px;
     color: #b8bfdc !important;
     text-decoration: none !important;
-    font-size: 0.9rem;
+    font-size: 1rem;
     border: 1px solid transparent;
     transition: 0.2s ease;
 }
@@ -232,30 +274,42 @@ html {
     scroll-margin-top: 90px;
 }
 
+/* ==========================================
+   SYSTEM STATUS
+========================================== */
+
 .status-panel {
     background: #171a31;
     border: 1px solid #34305f;
     border-radius: 12px;
-    padding: 13px;
+    padding: 15px;
     margin-top: 8px;
 }
 
 .status-label {
     color: #aeb5d0;
-    font-size: 0.73rem;
-    margin-top: 12px;
+    font-size: 0.8rem;
+    margin-top: 13px;
 }
 
 .status-value {
     color: #ffffff;
-    font-size: 1.2rem;
+    font-size: 1.3rem;
     font-weight: 750;
-    margin-top: 3px;
+    margin-top: 4px;
+}
+
+/* ==========================================
+   CAPTIONS AND FOOTER
+========================================== */
+
+.stCaption {
+    font-size: 0.9rem;
 }
 
 .footer-note {
     color: #7783a6;
-    font-size: 0.75rem;
+    font-size: 0.82rem;
     text-align: center;
     margin-top: 2rem;
 }
@@ -263,6 +317,7 @@ html {
 footer {
     visibility: hidden;
 }
+
 </style>
 """, unsafe_allow_html=True)
 
@@ -278,6 +333,9 @@ def load_model():
 
     with open(THRESHOLD_PATH, "r") as file:
         threshold = float(file.read().strip())
+
+    if not 0 <= threshold <= 1:
+        raise ValueError("Decision threshold must be between 0 and 1.")
 
     return model, threshold
 
@@ -328,9 +386,7 @@ with st.sidebar:
 
     st.divider()
 
-    st.markdown("### SYSTEM STATUS")
-
-    st.caption("Loading current machine analysis...")
+    status_placeholder = st.empty()
 
     st.divider()
 
@@ -466,6 +522,9 @@ try:
         model.predict_proba(input_data)[0][1]
     )
 
+    if not math.isfinite(probability) or not 0 <= probability <= 1:
+        raise ValueError("The model returned an invalid probability.")
+
     prediction = int(probability >= threshold)
 
 except Exception as error:
@@ -473,6 +532,13 @@ except Exception as error:
     st.error("Prediction could not be generated.")
     st.exception(error)
     st.stop()
+
+
+# ==========================================
+# PROBABILITY FORMATTING
+# ==========================================
+
+probability_display = f"{probability:.4%}"
 
 
 # ==========================================
@@ -500,11 +566,15 @@ current_inputs = (
 inputs_modified = current_inputs != default_inputs
 
 if inputs_modified:
+
     system_status = "INPUTS MODIFIED"
     system_color = "#a879ff"
+
 else:
-    system_status = "MODEL READY"
+
+    system_status = "DEFAULT INPUTS"
     system_color = "#38bdf8"
+
 
 classification_status = (
     "ELEVATED FAILURE RISK"
@@ -520,10 +590,10 @@ classification_color = (
 
 
 # ==========================================
-# UPDATE SIDEBAR STATUS
+# SIDEBAR SYSTEM STATUS
 # ==========================================
 
-with st.sidebar:
+with status_placeholder.container():
 
     st.markdown("### SYSTEM STATUS")
 
@@ -533,7 +603,7 @@ with st.sidebar:
 
             <div style="
                 color:{system_color};
-                font-size:0.83rem;
+                font-size:0.88rem;
                 font-weight:700;
             ">
                 ● {system_status}
@@ -545,7 +615,7 @@ with st.sidebar:
 
             <div style="
                 color:#31d99a;
-                font-size:0.88rem;
+                font-size:0.95rem;
                 font-weight:650;
             ">
                 ● Loaded successfully
@@ -557,7 +627,7 @@ with st.sidebar:
 
             <div style="
                 color:{classification_color};
-                font-size:0.85rem;
+                font-size:0.9rem;
                 font-weight:700;
                 margin-top:4px;
             ">
@@ -569,7 +639,7 @@ with st.sidebar:
             </div>
 
             <div class="status-value">
-                {probability * 100:.2f}%
+                {probability_display}
             </div>
 
             <div class="status-label">
@@ -578,11 +648,11 @@ with st.sidebar:
 
             <div style="
                 color:#ffffff;
-                font-size:0.95rem;
+                font-size:1rem;
                 font-weight:650;
                 margin-top:4px;
             ">
-                {threshold * 100:.0f}%
+                {threshold:.0%}
             </div>
 
         </div>
@@ -613,7 +683,7 @@ with k1:
         </div>
 
         <div class="metric-value">
-            {probability * 100:.2f}%
+            {probability_display}
         </div>
 
         <div class="metric-note">
@@ -632,7 +702,7 @@ with k2:
         </div>
 
         <div class="metric-value">
-            {threshold * 100:.0f}%
+            {threshold:.0%}
         </div>
 
         <div class="metric-note">
@@ -693,7 +763,7 @@ if prediction == 1:
         </div>
 
         <div class="result-description">
-            The model predicts a machine failure under the
+            The model predicts an elevated failure risk under the
             selected operating conditions. Inspect the machine
             and investigate its operating parameters.
         </div>
@@ -711,8 +781,8 @@ else:
         </div>
 
         <div class="result-description">
-            The model does not predict a machine failure under
-            the selected operating conditions.
+            The model does not classify the selected operating
+            conditions as elevated failure risk.
         </div>
 
     </div>
@@ -731,7 +801,12 @@ st.markdown(
 st.progress(probability)
 
 st.caption(
-    f"Estimated probability: {probability * 100:.2f}%"
+    f"Estimated probability: {probability_display}"
+)
+
+st.caption(
+    f"Classification rule: probability ≥ {threshold:.0%} "
+    "results in an elevated-risk classification."
 )
 
 
@@ -749,45 +824,103 @@ st.markdown(
     unsafe_allow_html=True
 )
 
-if hasattr(model, "feature_importances_"):
+try:
 
-    feature_names = [
-        "Machine Type",
-        "Air Temperature",
-        "Process Temperature",
-        "Rotational Speed",
-        "Torque",
-        "Tool Wear"
-    ]
+    # Extract the Random Forest from the Pipeline.
 
-    importances = model.feature_importances_
+    classifier = model.named_steps["classifier"]
 
-    if len(importances) == len(feature_names):
+    importances = classifier.feature_importances_
 
-        importance_df = pd.DataFrame({
-            "Feature": feature_names,
-            "Importance": importances
-        }).sort_values(
-            "Importance",
-            ascending=True
-        ).set_index("Feature")
+    # Extract the preprocessing component.
 
-        st.write(
-            "These values show the relative contribution of each "
-            "feature to the Random Forest model's decision process."
+    preprocessor = model.named_steps["preprocessor"]
+
+    # Get transformed feature names.
+
+    feature_names = preprocessor.get_feature_names_out()
+
+    # Clean feature names.
+
+    cleaned_feature_names = []
+
+    for name in feature_names:
+
+        name = str(name)
+
+        name = (
+            name.replace("type_encoder__", "")
+                .replace("remainder__", "")
+                .replace("Type_", "Machine Type: ")
+                .replace("Air temperature [K]", "Air Temperature")
+                .replace("Process temperature [K]", "Process Temperature")
+                .replace("Rotational speed [rpm]", "Rotational Speed")
+                .replace("Torque [Nm]", "Torque")
+                .replace("Tool wear [min]", "Tool Wear")
         )
 
-        st.bar_chart(
-            importance_df,
-            horizontal=True,
-            color="#9467f5"
+        cleaned_feature_names.append(name)
+
+    # Validate feature counts.
+
+    if len(cleaned_feature_names) != len(importances):
+
+        raise ValueError(
+            "Feature names and importance values do not match."
         )
 
-else:
+    # Create importance dataframe.
 
-    st.info(
-        "Feature importance is not available for this model."
+    importance_df = pd.DataFrame({
+        "Feature": cleaned_feature_names,
+        "Importance": importances
+    }).sort_values(
+        "Importance",
+        ascending=True
     )
+
+    st.write(
+        "Explore which transformed input features contribute "
+        "most to the Random Forest model's predictions."
+    )
+
+    # Horizontal chart.
+
+    st.bar_chart(
+        importance_df.set_index("Feature"),
+        horizontal=True,
+        color="#9467f5"
+    )
+
+    # Ranked values.
+
+    with st.expander("View Feature Importance Values"):
+
+        display_df = importance_df.sort_values(
+            "Importance",
+            ascending=False
+        ).copy()
+
+        display_df["Importance (%)"] = (
+            display_df["Importance"] * 100
+        ).round(2)
+
+        st.dataframe(
+            display_df[["Feature", "Importance (%)"]],
+            use_container_width=True,
+            hide_index=True
+        )
+
+    st.caption(
+        "These are built-in Random Forest impurity-based feature "
+        "importance scores. They indicate model reliance, not "
+        "causation or individual prediction explanations."
+    )
+
+except Exception as error:
+
+    st.warning("Feature importance could not be generated.")
+    st.exception(error)
 
 
 # ==========================================
